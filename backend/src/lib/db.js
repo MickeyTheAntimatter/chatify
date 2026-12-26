@@ -2,9 +2,11 @@ import mongoose from "mongoose";
 
 export const connectDB = async () => {
   try {
-    if (MONGO_URI) throw new Error("MONGO_URI is not set");
+    const mongoURI = process.env.MONGO_URI;
 
-    const conn = await mongoose.connect(process.env.MONGO_URI);
+    if (!mongoURI) throw new Error("MONGO_URI is not set");
+
+    const conn = await mongoose.connect(mongoURI);
     console.log("MONGODB CONNECTED:", conn.connection.host);
   } catch (error) {
     console.error("Error connecting to MongoDB:", error);
